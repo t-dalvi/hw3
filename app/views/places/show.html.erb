@@ -1,0 +1,27 @@
+<div class="page-header">
+  <h1><%= @place["name"] %></h1>
+</div>
+
+<% if @entries.empty? %>
+  <div class="empty-state">
+    <p>There's nothing here! Add some magic</p>
+  </div>
+<% else %>
+  <div class="entries-grid">
+    <% for entry in @entries %>
+      <article class="entry-card">
+        <h2 class="entry-title"><%= entry["title"] %></h2>
+        <h3 class="entry-date"><%= entry["occurred_on"].to_date.strftime("%B %d, %Y") rescue entry["occurred_on"] %></h3>
+        <p class="entry-desc"><%= entry["description"] %></p>
+        <div class="card-actions">
+          <a href="/entries/<%= entry["id"] %>/delete" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this post?')">Delete Post</a>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="page-footer-actions">
+  <a href="/entries/new?place_id=<%= @place["id"] %>" class="btn btn-primary btn-lg">New Post</a>
+  <a href="/places" class="btn btn-secondary">Back to All Places</a>
+</div>
